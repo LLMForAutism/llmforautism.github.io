@@ -171,11 +171,14 @@ const components: MDXComponents = {
 			{...props}
 		/>
 	),
-	img: (props: ComponentPropsWithoutRef<"img">) => (
+	img: ({ alt, ...props }: ComponentPropsWithoutRef<"img">) => (
+		// MDX markdown images may have external or dynamic URLs without known dimensions
+		// eslint-disable-next-line @next/next/no-img-element
 		<img
 			className="rounded-xl shadow-lg my-8 w-full border-2 border-mint-green"
 			loading="lazy"
 			decoding="async"
+			alt={alt ?? ""}
 			{...props}
 		/>
 	),

@@ -6,3 +6,4 @@ out
 node_modules
 pnpm-lock.yaml
 .agents
+.github/modernize
