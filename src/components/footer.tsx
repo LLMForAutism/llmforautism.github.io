@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react/offline";
 import githubIcon from "@iconify-icons/simple-icons/github";
 import linkedinIcon from "@iconify-icons/simple-icons/linkedin";
 import Link from "next/link";
+import { webDesignerCredit } from "@/repositories/credits";
 
 export default function Footer() {
 	return (
@@ -146,9 +147,26 @@ export default function Footer() {
 
 				{/* Bottom Section */}
 				<div className="border-t border-white/30 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-white/90 text-sm">
-					<p style={{ fontFamily: "Poppins, sans-serif" }}>
-						© {new Date().getFullYear()} LLMForAutism
-					</p>
+					<div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+						<p style={{ fontFamily: "Poppins, sans-serif" }}>
+							© {new Date().getFullYear()} LLMForAutism
+						</p>
+						<span className="hidden sm:inline text-white/30">|</span>
+						<p
+							className="text-white/80"
+							style={{ fontFamily: "Poppins, sans-serif" }}
+						>
+							Designed by{" "}
+							<Link
+								href={webDesignerCredit.website}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="text-white hover:underline underline-offset-2 font-medium"
+							>
+								{webDesignerCredit.name}
+							</Link>
+						</p>
+					</div>
 					<div className="flex gap-6">
 						<Link
 							href="#"
