@@ -72,11 +72,17 @@ export default function BlogsPage() {
 			{/* Blog Grid */}
 			<section className="py-16 md:py-24">
 				<div className="container mx-auto px-4">
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-						{blogPosts.map((post) => (
-							<BlogCard key={post.slug} {...post} />
-						))}
-					</div>
+					{blogPosts.length === 1 ? (
+						<div className="max-w-md mx-auto">
+							<BlogCard {...blogPosts[0]} />
+						</div>
+					) : (
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+							{blogPosts.map((post) => (
+								<BlogCard key={post.slug} {...post} />
+							))}
+						</div>
+					)}
 				</div>
 			</section>
 		</>
