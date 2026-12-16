@@ -21,6 +21,8 @@ const poppins = Poppins({
 	display: "swap",
 });
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
 	return locales.map((lang) => ({ lang }));
 }
