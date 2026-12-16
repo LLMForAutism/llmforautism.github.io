@@ -1,4 +1,7 @@
-import { Mail, Github, Linkedin } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Icon } from "@iconify/react/offline";
+import githubIcon from "@iconify-icons/simple-icons/github";
+import linkedinIcon from "@iconify-icons/simple-icons/linkedin";
 import Link from "next/link";
 
 export default function Footer() {
@@ -119,7 +122,11 @@ export default function Footer() {
 								target="_blank"
 								aria-label="LinkedIn"
 							>
-								<Linkedin className="w-6 h-6" />
+								<Icon
+									icon={linkedinIcon}
+									className="w-6 h-6"
+									aria-hidden="true"
+								/>
 							</Link>
 							<Link
 								href="https://github.com/LLMForAutism"
@@ -127,7 +134,11 @@ export default function Footer() {
 								target="_blank"
 								aria-label="GitHub"
 							>
-								<Github className="w-6 h-6" />
+								<Icon
+									icon={githubIcon}
+									className="w-6 h-6"
+									aria-hidden="true"
+								/>
 							</Link>
 						</div>
 					</div>
