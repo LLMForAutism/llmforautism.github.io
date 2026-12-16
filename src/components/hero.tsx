@@ -6,8 +6,11 @@ import ingtonIcon from "@/assets/img/ington-icon.png";
 import arrowCurvedRight from "@/assets/img/curved-right-arrow.webp";
 import arrowCurvedLeft from "@/assets/img/curved-left-arrow.webp";
 import PhoneMockup from "@/components/ui/phone-mockup";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function Hero() {
+export default function Hero({ lang = defaultLocale }: { lang?: Locale }) {
+	const dict = getDictionary(lang);
 	return (
 		<section
 			id="hero"
@@ -31,7 +34,7 @@ export default function Hero() {
 							className="hidden md:block text-muted-foreground max-w-xs text-right text-sm lg:text-base"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Selalu menjadi teman yang selalu menemani
+							{dict.hero.tagline}
 						</p>
 
 						{/* Robot Icon */}
@@ -48,7 +51,7 @@ export default function Hero() {
 							className="md:hidden text-muted-foreground max-w-xs text-center text-sm"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Selalu menjadi teman yang selalu menemani
+							{dict.hero.tagline}
 						</p>
 
 						{/* Right Text - Hidden on mobile */}
@@ -56,7 +59,7 @@ export default function Hero() {
 							className="hidden md:block text-muted-foreground max-w-xs text-left text-sm lg:text-base"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Selalu menjadi teman yang selalu menemani
+							{dict.hero.tagline}
 						</p>
 					</div>
 
@@ -69,7 +72,7 @@ export default function Hero() {
 								className="w-full sm:w-auto border-2 border-jade-green text-jade-green hover:bg-jade-green hover:text-white font-semibold px-6 md:px-8 py-2.5 md:py-3 rounded-lg transition-all duration-200 cursor-pointer text-sm md:text-base"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Perjalanan kami
+								{dict.hero.ctaJourney}
 							</Button>
 						</Link>
 						<Link href="#project-ceriaku" scroll={true}>
@@ -79,7 +82,7 @@ export default function Hero() {
 								className="w-full sm:w-auto bg-jade-green hover:bg-white hover:text-jade-green text-white font-semibold px-6 md:px-8 py-2.5 md:py-3 rounded-lg hover:shadow-md transition-all duration-200 cursor-pointer text-sm md:text-base"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Coba Sekarang
+								{dict.hero.ctaTryNow}
 							</Button>
 						</Link>
 					</div>
@@ -94,10 +97,10 @@ export default function Hero() {
 								className="text-lg md:text-xl font-medium mb-3 md:mb-4"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Visi & Misi
+								{dict.hero.visionTitleTop}
 								<br className="hidden lg:block" />
 								<span className="lg:hidden"> </span>
-								yang mulia
+								{dict.hero.visionTitleBottom}
 							</h3>
 
 							<div className="inline-flex items-center gap-3 bg-white p-3 md:p-4 rounded-lg shadow-md">
@@ -107,13 +110,13 @@ export default function Hero() {
 										className="font-bold text-base md:text-lg"
 										style={{ fontFamily: "Poppins, sans-serif" }}
 									>
-										Calm Rate Today
+										{dict.hero.calmRateTitle}
 									</p>
 									<p
 										className="text-xs md:text-sm text-muted-foreground"
 										style={{ fontFamily: "Poppins, sans-serif" }}
 									>
-										1 56% ~ 14 sesi tenang
+										{dict.hero.calmRateSubtitle}
 									</p>
 								</div>
 							</div>
@@ -122,9 +125,9 @@ export default function Hero() {
 								className="text-muted-foreground mt-3 md:mt-4 text-sm md:text-base"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Teknologi yang mengerti,
+								{dict.hero.leftTaglineLine1}
 								<br />
-								bukan sekadar pintar.
+								{dict.hero.leftTaglineLine2}
 							</p>
 						</div>
 
@@ -154,13 +157,13 @@ export default function Hero() {
 								className="text-lg md:text-xl font-medium mb-4 md:mb-8"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Teman digital
+								{dict.hero.rightTitleLine1}
 								<br className="hidden lg:block" />
 								<span className="lg:hidden"> </span>
-								yang peka dan
+								{dict.hero.rightTitleLine2}
 								<br className="hidden lg:block" />
 								<span className="lg:hidden"> </span>
-								sabar
+								{dict.hero.rightTitleLine3}
 							</h3>
 
 							<div className="inline-flex items-center gap-3 bg-white p-3 md:p-4 rounded-lg shadow-md max-w-sm">
@@ -169,7 +172,7 @@ export default function Hero() {
 										className="text-xs text-muted-foreground mb-1"
 										style={{ fontFamily: "Poppins, sans-serif" }}
 									>
-										Average Time to Calm
+										{dict.hero.avgTimeTitle}
 									</p>
 									<p
 										className="font-bold text-xl md:text-2xl"
@@ -187,11 +190,10 @@ export default function Hero() {
 										className="text-xs text-muted-foreground mt-2 leading-relaxed"
 										style={{ fontFamily: "Poppins, sans-serif" }}
 									>
-										Rata-rata durasi dari &quot;mulai regulasi&quot; ~
-										&quot;tenang&quot;,
+										{dict.hero.avgTimeDescLine1}
 										<br className="hidden md:block" />
 										<span className="md:hidden"> </span>
-										dengan bubble kecil per hari (5-6)
+										{dict.hero.avgTimeDescLine2}
 									</p>
 								</div>
 								<span className="text-2xl md:text-3xl flex-shrink-0">⏳</span>

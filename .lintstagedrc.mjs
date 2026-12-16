@@ -1,11 +1,13 @@
 import path from "node:path";
 
 const buildEslintCommand = (filenames) =>
-	`next lint --fix --file ${filenames
+	`eslint --fix ${filenames
 		.map((f) => path.relative(process.cwd(), f))
-		.join(" --file ")}`;
+		.join(" ")}`;
 
-export default {
+const config = {
 	"*.{js,jsx,mjs,cjs,ts,tsx}": [buildEslintCommand, "prettier --write"],
 	"*.{json,md,mdx,css,html,yml,yaml}": ["prettier --write"],
 };
+
+export default config;

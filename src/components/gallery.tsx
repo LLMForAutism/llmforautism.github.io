@@ -2,6 +2,8 @@ import Image from "next/image";
 import fs from "fs";
 import path from "path";
 import { cache } from "react";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 // Server Component - reads files at build time
 const getGalleryImages = cache(async () => {
@@ -25,7 +27,7 @@ const getGalleryImages = cache(async () => {
 });
 
 // Generate dynamic layout pattern based on image count
-function generateLayoutPattern(imageCount: number) {
+function generateLayoutPattern(imageCount: number, cardText: string) {
 	const items: Array<{
 		id: number;
 		type: "image" | "text" | "empty";
@@ -54,7 +56,7 @@ function generateLayoutPattern(imageCount: number) {
 			id: currentId++,
 			type: "text",
 			span: "col-span-1 row-span-1",
-			content: "Dokumentasi kegiatan dan momen penting dalam perjalanan kami.",
+			content: cardText,
 		});
 
 		// Add 2 regular images
@@ -80,16 +82,26 @@ function generateLayoutPattern(imageCount: number) {
 	return items;
 }
 
-export default async function Gallery() {
+export default async function Gallery({
+	lang = defaultLocale,
+}: {
+	lang?: Locale;
+}) {
+	const dict = getDictionary(lang);
 	const images = await getGalleryImages();
-	const layoutItems = generateLayoutPattern(images.length);
+	const layoutItems = generateLayoutPattern(
+		images.length,
+		dict.gallerySection.cardText
+	);
 
 	if (images.length === 0) {
 		return (
 			<section className="bg-whitesmoke py-20 md:py-32">
 				<div className="container mx-auto px-4">
 					<div className="text-center">
-						<p className="text-muted-foreground">No images found in gallery.</p>
+						<p className="text-muted-foreground">
+							{dict.gallerySection.emptyText}
+						</p>
 					</div>
 				</div>
 			</section>
@@ -105,14 +117,16 @@ export default async function Gallery() {
 						className="text-4xl md:text-5xl font-bold mb-6"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						<span className="text-jade-green">Galeri</span> Dokumentasi
+						<span className="text-jade-green">
+							{dict.gallerySection.headingHighlight}
+						</span>{" "}
+						{dict.gallerySection.headingRest}
 					</h2>
 					<p
 						className="text-muted-foreground text-base md:text-lg leading-relaxed"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						Sekilas momen di balik layar — proses, tim, dan perjalanan kami saat
-						mengembangkan berbagai proyek dengan dedikasi dan kolaborasi.
+						{dict.gallerySection.subtitle}
 					</p>
 				</div>
 
@@ -196,7 +210,8 @@ export default async function Gallery() {
 						className="text-muted-foreground text-sm"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						Menampilkan {images.length} foto dokumentasi
+						{dict.gallerySection.countPrefix} {images.length}{" "}
+						{dict.gallerySection.countSuffix}
 					</p>
 				</div>
 			</div>

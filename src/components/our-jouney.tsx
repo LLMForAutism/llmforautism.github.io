@@ -1,9 +1,17 @@
 import Image from "next/image";
 import RoadPath from "./ui/road-path";
 import checkpointIcon from "@/assets/img/checkpoint-icon.webp";
-import { journeys } from "@/repositories/journeys";
+import { getJourneys } from "@/repositories/journeys";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function OurJourney() {
+export default function OurJourney({
+	lang = defaultLocale,
+}: {
+	lang?: Locale;
+}) {
+	const dict = getDictionary(lang);
+	const journeys = getJourneys(lang);
 	return (
 		<section
 			id="our-journey"
@@ -17,14 +25,14 @@ export default function OurJourney() {
 							className="bg-jade-green text-white px-4 md:px-6 py-1.5 md:py-2 rounded-full font-semibold text-xs md:text-sm"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Histori
+							{dict.journey.badge}
 						</span>
 					</div>
 					<h2
 						className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						Perjalanan Kami
+						{dict.journey.title}
 					</h2>
 				</div>
 
@@ -36,7 +44,7 @@ export default function OurJourney() {
 							className="font-semibold text-center text-2xl md:text-3xl mb-2"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Start
+							{dict.journey.start}
 						</h2>
 						<Image
 							src={checkpointIcon}
@@ -144,7 +152,7 @@ export default function OurJourney() {
 							className="font-semibold text-center text-2xl md:text-3xl mt-2"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Sekarang & masa depan
+							{dict.journey.end}
 						</h2>
 					</div>
 				</div>

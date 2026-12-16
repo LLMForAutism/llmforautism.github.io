@@ -4,8 +4,11 @@ import { useState, useRef } from "react";
 import PersonCard from "./ui/person-card";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { members } from "@/repositories/members";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function AboutUs() {
+export default function AboutUs({ lang = defaultLocale }: { lang?: Locale }) {
+	const dict = getDictionary(lang);
 	const scrollContainerRef = useRef<HTMLDivElement>(null);
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(true);
@@ -46,14 +49,16 @@ export default function AboutUs() {
 							className="text-4xl md:text-5xl font-bold mb-4"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Tentang <span className="text-jade-green">Kami</span>
+							{dict.teamSection.headingPrefix}{" "}
+							<span className="text-jade-green">
+								{dict.teamSection.headingHighlight}
+							</span>
 						</h2>
 						<p
 							className="text-muted-foreground text-base md:text-lg"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Kami menciptakan teknologi AI yang peduli dan bermanfaat bagi
-							manusia.
+							{dict.teamSection.subtitle}
 						</p>
 					</div>
 

@@ -1,35 +1,12 @@
 import Image from "next/image";
 import { Target } from "lucide-react";
 import childrenFunWithGuitar from "@/assets/img/children-fun-with-guitar.jpg";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-const misiItems = [
-	{
-		id: 1,
-		title: "Mengembangkan Teknologi Tepat Guna",
-		description:
-			"Terus menyempurnakan platform terapi digital berbasis LLM yang aman, efektif, dan dirancang khusus untuk kebutuhan unik anak autisme.",
-	},
-	{
-		id: 2,
-		title: "Menjembatani Kesenjangan Akses",
-		description:
-			"Menyediakan layanan terapi berbiaya rendah yang mampu menembus batasan geografis, sehingga dapat dijangkau oleh keluarga di seluruh penjuru Indonesia.",
-	},
-	{
-		id: 3,
-		title: "Berkolaborasi Secara Aktif",
-		description:
-			"Bekerja sama secara erat dengan terapis, yayasan, orang tua, dan para ahli untuk memastikan solusi kami selalu relevan, teruji, dan memberikan dampak nyata.",
-	},
-	{
-		id: 4,
-		title: "Mengintegrasikan Metode Terapi Terbaik",
-		description:
-			"Mengimplementasikan dan mengadaptasi teknik-teknik terapi yang terbukti secara klinis (seperti Manding, FCT, ABC, dan Roleplay) ke dalam pengalaman aplikasi yang interaktif dan menarik.",
-	},
-];
-
-export default function VisiMisi() {
+export default function VisiMisi({ lang = defaultLocale }: { lang?: Locale }) {
+	const dict = getDictionary(lang);
+	const misiItems = dict.visiMisi.missions;
 	return (
 		<section className="relative overflow-hidden bg-whitesmoke py-20 md:py-32">
 			<div className="container mx-auto px-4">
@@ -46,24 +23,21 @@ export default function VisiMisi() {
 								className="text-3xl md:text-4xl font-bold text-jade-green mb-6"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Visi Kami
+								{dict.visiMisi.visionTitle}
 							</h2>
 
 							<p
 								className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Terwujudnya kesetaraan kesempatan bagi setiap anak autisme di
-								Indonesia untuk bertumbuh dan mencapai potensi terbaik mereka,
-								didukung oleh teknologi terapi yang inovatif, terjangkau, dan
-								dapat diakses di mana saja.
+								{dict.visiMisi.visionDescription}
 							</p>
 
 							{/* Image */}
 							<div className="relative w-full h-64 rounded-2xl overflow-hidden">
 								<Image
 									src={childrenFunWithGuitar}
-									alt="Children playing together with guitar"
+									alt={dict.visiMisi.visionImageAlt}
 									fill
 									className="object-cover"
 								/>
@@ -86,7 +60,7 @@ export default function VisiMisi() {
 									className="text-3xl md:text-4xl font-bold"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Misi Kami
+									{dict.visiMisi.missionTitle}
 								</h2>
 							</div>
 

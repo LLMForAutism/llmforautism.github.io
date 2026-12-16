@@ -1,6 +1,13 @@
 import BrandSmallCard from "./ui/brand-small-card";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function Collaboration() {
+export default function Collaboration({
+	lang = defaultLocale,
+}: {
+	lang?: Locale;
+}) {
+	const dict = getDictionary(lang);
 	return (
 		<section className="bg-whitesmoke text-center py-12 md:py-16 lg:py-20">
 			<div className="container mx-auto px-4">
@@ -10,8 +17,12 @@ export default function Collaboration() {
 						className="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						<span className="text-jade-green">Berkolaborasi </span>
-						<span className="text-foreground">dengan</span>
+						<span className="text-jade-green">
+							{dict.collaboration.headingHighlight}{" "}
+						</span>
+						<span className="text-foreground">
+							{dict.collaboration.headingRest}
+						</span>
 					</h2>
 
 					{/* Brand Cards Container */}
@@ -33,7 +44,7 @@ export default function Collaboration() {
 						className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto mt-2"
 						style={{ fontFamily: "Poppins, sans-serif" }}
 					>
-						Bermitra dengan organisasi terkemuka untuk memberikan solusi terbaik
+						{dict.collaboration.subtitle}
 					</p>
 				</div>
 			</div>

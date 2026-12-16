@@ -55,9 +55,30 @@ export const SEO_CONFIG = {
 	],
 };
 
+import { defaultLocale, getLocaleHref, type Locale } from "@/i18n/config";
+
 export const getCanonicalUrl = (path: string = ""): string => {
 	const cleanPath = path.startsWith("/") ? path : `/${path}`;
 	return `${SEO_CONFIG.SITE_URL}${cleanPath}`;
+};
+
+export const getLocalizedCanonicalUrl = (
+	locale: Locale,
+	path: string = "/"
+): string => {
+	return getCanonicalUrl(getLocaleHref(locale, path));
+};
+
+export const getLanguageAlternates = (path: string = "/") => {
+	return {
+		id: getLocalizedCanonicalUrl("id", path),
+		en: getLocalizedCanonicalUrl("en", path),
+		"x-default": getLocalizedCanonicalUrl(defaultLocale, path),
+	};
+};
+
+export const getOgLocale = (locale: Locale): string => {
+	return locale === "id" ? "id_ID" : "en_US";
 };
 
 export const getImageUrl = (imagePath: string): string => {
