@@ -28,7 +28,7 @@ export default function Navbar({ lang }: { lang?: Locale }) {
 		{ label: dict.nav.home, href: getLocaleHref(currentLang, "/") },
 		{
 			label: dict.nav.projects,
-			href: `${getLocaleHref(currentLang, "/")}#project-ceriaku`,
+			href: getLocaleHref(currentLang, "/projects"),
 		},
 		{ label: dict.nav.blog, href: getLocaleHref(currentLang, "/blogs") },
 		{ label: dict.nav.about, href: getLocaleHref(currentLang, "/about") },

@@ -9,6 +9,8 @@ export interface Project {
 	imageUrl: string;
 	imagePosition: "left" | "right";
 	status: "done" | "ongoing" | "planned";
+	highlights?: string[];
+	techStack?: string[];
 }
 
 const projectsByLocale: Record<Locale, Project[]> = {
@@ -23,17 +25,34 @@ const projectsByLocale: Record<Locale, Project[]> = {
 			imageUrl: "/images/projects/ceriaku-prototype-project.webp",
 			imagePosition: "left",
 			status: "done",
+			highlights: [
+				"Fitur interaktif meliputi percakapan (chitchat), text-to-speech, speech-to-text, dan permainan edukatif.",
+				"Terinspirasi oleh pendekatan terapi Applied Behavior Analysis (ABA) dan Behavioral Intervention Technologies (BIT).",
+				"Dirancang untuk digunakan anak dengan pendampingan orang tua atau pengasuh.",
+			],
+			techStack: [
+				"Artificial Intelligence (AI)",
+				"Large Language Model (LLM)",
+				"Text-to-Speech",
+				"Speech-to-Text",
+			],
 		},
 		{
 			idHtml: "project-a-voice-for-you",
 			title: "A Voice for You",
 			subtitle: "Inovasi Komunikasi Nonverbal untuk Anak Autisme Indonesia",
 			description:
-				"Berdasarkan riset mendalam dan masukan langsung dari Malang Autism Center (MAC), kami mengidentifikasi kebutuhan mendesak akan alat bantu komunikasi nonverbal (AAC) yang disesuaikan dengan konteks Indonesia. Proyek ini berfokus pada pengembangan platform intuitif untuk membantu anak dengan autisme mengekspresikan diri. Saat ini, proyek tersebut sedang dalam tahap pengembangan.",
+				"Berdasarkan riset mendalam dan masukan langsung dari Malang Autism Center (MAC), kami mengidentifikasi kebutuhan mendesak akan alat bantu komunikasi nonverbal (AAC) yang disesuaikan dengan konteks Indonesia. Proyek ini berfokus pada pengembangan platform intuitif untuk membantu anak dengan autisme mengekspresikan diri.",
 			date: "Juli 2025 - Sekarang",
 			imageUrl: "/images/projects/a-voice-for-you-mockup-project.webp",
 			imagePosition: "right",
 			status: "ongoing",
+			highlights: [
+				"Berfokus pada komunikasi nonverbal (AAC) yang disesuaikan dengan konteks bahasa dan keseharian di Indonesia.",
+				"Dikembangkan berdasarkan riset dan masukan langsung dari Malang Autism Center (MAC).",
+				"Mendukung antarmuka berbasis kategori visual dan output suara (text-to-speech).",
+			],
+			techStack: ["Komunikasi Visual (AAC)", "Text-to-Speech"],
 		},
 	],
 	en: [
@@ -47,6 +66,17 @@ const projectsByLocale: Record<Locale, Project[]> = {
 			imageUrl: "/images/projects/ceriaku-prototype-project.webp",
 			imagePosition: "left",
 			status: "done",
+			highlights: [
+				"Interactive features including chitchat, text-to-speech, speech-to-text, and educational games.",
+				"Inspired by Applied Behavior Analysis (ABA) and Behavioral Intervention Technologies (BIT).",
+				"Designed to be used with guidance from parents or caregivers.",
+			],
+			techStack: [
+				"Artificial Intelligence (AI)",
+				"Large Language Model (LLM)",
+				"Text-to-Speech",
+				"Speech-to-Text",
+			],
 		},
 		{
 			idHtml: "project-a-voice-for-you",
@@ -59,6 +89,12 @@ const projectsByLocale: Record<Locale, Project[]> = {
 			imageUrl: "/images/projects/a-voice-for-you-mockup-project.webp",
 			imagePosition: "right",
 			status: "ongoing",
+			highlights: [
+				"Focused on nonverbal communication (AAC) tailored to the Indonesian language and everyday context.",
+				"Informed by research and direct feedback from Malang Autism Center (MAC).",
+				"Supports category-based visual cards and text-to-speech output.",
+			],
+			techStack: ["Visual Communication (AAC)", "Text-to-Speech"],
 		},
 	],
 };

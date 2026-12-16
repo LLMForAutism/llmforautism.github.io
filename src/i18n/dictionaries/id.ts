@@ -159,6 +159,18 @@ export const id = {
 		photoCountLabel: "foto",
 		emptyTitle: "Tidak ada foto untuk kategori ini",
 	},
+	projectsPage: {
+		heroTitlePrefix: "Proyek",
+		heroTitleHighlight: "Kami",
+		heroSubtitle:
+			"Dua inisiatif utama yang kami rintis untuk mendukung komunikasi dan pembelajaran anak-anak dengan spektrum autisme di Indonesia.",
+		highlightsLabel: "Fokus Utama",
+		techStackLabel: "Teknologi",
+		ctaTitle: "Tertarik Berkolaborasi?",
+		ctaSubtitle:
+			"Seluruh inisiatif kami terbuka untuk diskusi dan kolaborasi bersama peneliti, terapis, maupun pengembang.",
+		ctaButton: "Hubungi Kami",
+	},
 	seo: {
 		homeTitle: "Beranda",
 		siteTitle: "LLMForAutism - Teknologi AI untuk Mendukung Anak Autism",
@@ -180,6 +192,9 @@ export const id = {
 		galleryTitle: "Galeri",
 		galleryDescription:
 			"Dokumentasi kegiatan, kolaborasi, dan momen berharga tim LLMForAutism dalam mengembangkan solusi teknologi untuk anak-anak autism.",
+		projectsTitle: "Proyek",
+		projectsDescription:
+			"Kenali dua proyek utama LLMForAutism: Ceriaku (prototipe aplikasi terapi AI) dan A Voice for You (inisiatif komunikasi nonverbal AAC).",
 		breadcrumbHome: "Beranda",
 		breadcrumbBlog: "Blog",
 	},

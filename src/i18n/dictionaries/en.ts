@@ -159,6 +159,18 @@ export const en: Dictionary = {
 		photoCountLabel: "photos",
 		emptyTitle: "No photos in this category",
 	},
+	projectsPage: {
+		heroTitlePrefix: "Our",
+		heroTitleHighlight: "Projects",
+		heroSubtitle:
+			"Two core initiatives we built to support communication and learning for children on the autism spectrum in Indonesia.",
+		highlightsLabel: "Key Focus",
+		techStackLabel: "Technology",
+		ctaTitle: "Interested in Collaborating?",
+		ctaSubtitle:
+			"Our initiatives are open to discussion and collaboration with researchers, therapists, and fellow developers.",
+		ctaButton: "Contact Us",
+	},
 	seo: {
 		homeTitle: "Home",
 		siteTitle: "LLMForAutism - AI Technology Supporting Children with Autism",
@@ -180,6 +192,9 @@ export const en: Dictionary = {
 		galleryTitle: "Gallery",
 		galleryDescription:
 			"Documentation of activities, collaborations, and meaningful moments from the LLMForAutism team building technology for children with autism.",
+		projectsTitle: "Projects",
+		projectsDescription:
+			"Explore LLMForAutism's two core projects: Ceriaku (AI therapy app prototype) and A Voice for You (nonverbal AAC communication initiative).",
 		breadcrumbHome: "Home",
 		breadcrumbBlog: "Blog",
 	},

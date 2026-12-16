@@ -54,7 +54,7 @@ export default function Footer({ lang = defaultLocale }: { lang?: Locale }) {
 							</li>
 							<li>
 								<Link
-									href={`${getLocaleHref(lang, "/")}#project-ceriaku`}
+									href={getLocaleHref(lang, "/projects")}
 									className="hover:text-white transition-colors text-sm md:text-base"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
