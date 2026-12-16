@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAllBlogSlugs, getBlogBySlug } from "@/lib/blogs";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { getMDXComponents } from "@root/mdx-components";
+import { extractHeadingsFromMdx } from "@/lib/toc";
+import TableOfContents from "@/components/table-of-contents";
 import { SEO_CONFIG, getCanonicalUrl, getImageUrl } from "@/lib/seo-config";
 import {
 	generateBlogPostingSchema,
@@ -91,6 +94,8 @@ export default async function BlogPost({
 		notFound();
 	}
 
+	const headings = extractHeadingsFromMdx(post.content);
+
 	const { content } = await compileMDX({
 		source: post.content,
 		options: { parseFrontmatter: true },
@@ -121,7 +126,72 @@ export default async function BlogPost({
 				}}
 			/>
 
-			{content}
+			<div
+				className={
+					headings.length > 0
+						? "grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-8 items-start"
+						: "max-w-4xl mx-auto"
+				}
+			>
+				{headings.length > 0 && (
+					<>
+						<TableOfContents headings={headings} variant="mobile" />
+						<TableOfContents headings={headings} variant="desktop" />
+					</>
+				)}
+
+				{/* Main Content Card */}
+				<div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+					{/* Content Area with Proper Padding */}
+					<div className="px-6 py-8 md:px-12 md:py-12 lg:px-16 lg:py-14">
+						{/* MDX Content */}
+						<div
+							className="prose prose-lg max-w-none"
+							style={{ fontFamily: "Poppins, sans-serif" }}
+						>
+							{content}
+						</div>
+					</div>
+
+					{/* Bottom Divider */}
+					<div className="border-t-2 border-mint-green"></div>
+
+					{/* Call to Action Section */}
+					<div className="px-6 py-8 md:px-12 md:py-10 bg-gradient-to-br from-mint-green/30 to-white">
+						<div className="text-center">
+							<h3
+								className="text-2xl font-bold text-foreground mb-3"
+								style={{ fontFamily: "Poppins, sans-serif" }}
+							>
+								Tertarik untuk Terlibat?
+							</h3>
+							<p
+								className="text-muted-foreground mb-6 max-w-2xl mx-auto"
+								style={{ fontFamily: "Poppins, sans-serif" }}
+							>
+								Bergabunglah dengan komunitas kami dan bantu kami membuat
+								perbedaan dalam kehidupan anak-anak dengan autism.
+							</p>
+							<div className="flex flex-col sm:flex-row gap-4 justify-center">
+								<Link
+									href="/#get-involved"
+									className="inline-block bg-jade-green hover:bg-primary-dark text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105"
+									style={{ fontFamily: "Poppins, sans-serif" }}
+								>
+									Hubungi Kami
+								</Link>
+								<Link
+									href="/blogs"
+									className="inline-block border-2 border-jade-green text-jade-green hover:bg-jade-green hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200"
+									style={{ fontFamily: "Poppins, sans-serif" }}
+								>
+									Baca Artikel Lain
+								</Link>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 		</>
 	);
 }

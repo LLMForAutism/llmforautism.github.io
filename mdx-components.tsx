@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
+import { extractNodeText, slugifyHeading } from "@/lib/toc";
 
 type HeadingProps = ComponentPropsWithoutRef<"h1">;
 type ParagraphProps = ComponentPropsWithoutRef<"p">;
@@ -17,20 +18,32 @@ const components: MDXComponents = {
 			{...props}
 		/>
 	),
-	h2: (props: HeadingProps) => (
-		<h2
-			className="text-2xl md:text-3xl font-bold text-foreground mt-12 mb-4 pb-2 border-b-2 border-mint-green"
-			style={{ fontFamily: "Poppins, sans-serif" }}
-			{...props}
-		/>
-	),
-	h3: (props: HeadingProps) => (
-		<h3
-			className="text-xl md:text-2xl font-semibold text-foreground mt-8 mb-3"
-			style={{ fontFamily: "Poppins, sans-serif" }}
-			{...props}
-		/>
-	),
+	h2: ({ children, ...props }: HeadingProps) => {
+		const id = slugifyHeading(extractNodeText(children));
+		return (
+			<h2
+				id={id}
+				className="scroll-mt-28 text-2xl md:text-3xl font-bold text-foreground mt-12 mb-4 pb-2 border-b-2 border-mint-green"
+				style={{ fontFamily: "Poppins, sans-serif" }}
+				{...props}
+			>
+				{children}
+			</h2>
+		);
+	},
+	h3: ({ children, ...props }: HeadingProps) => {
+		const id = slugifyHeading(extractNodeText(children));
+		return (
+			<h3
+				id={id}
+				className="scroll-mt-28 text-xl md:text-2xl font-semibold text-foreground mt-8 mb-3"
+				style={{ fontFamily: "Poppins, sans-serif" }}
+				{...props}
+			>
+				{children}
+			</h3>
+		);
+	},
 	h4: (props: HeadingProps) => (
 		<h4
 			className="text-lg md:text-xl font-semibold text-foreground mt-6 mb-2"
