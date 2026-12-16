@@ -171,6 +171,21 @@ export const id = {
 			"Seluruh inisiatif kami terbuka untuk diskusi dan kolaborasi bersama peneliti, terapis, maupun pengembang.",
 		ctaButton: "Hubungi Kami",
 	},
+	notFound: {
+		badge: "404",
+		title: "Halaman Tidak Ditemukan",
+		description:
+			"Maaf, halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.",
+		backHome: "Kembali ke Beranda",
+	},
+	errorPage: {
+		badge: "Terjadi Kesalahan",
+		title: "Ada Kendala Tak Terduga",
+		description:
+			"Maaf, terjadi kesalahan saat memuat halaman ini. Silakan coba muat ulang atau kembali ke beranda.",
+		tryAgain: "Coba Lagi",
+		backHome: "Kembali ke Beranda",
+	},
 	seo: {
 		homeTitle: "Beranda",
 		siteTitle: "LLMForAutism - Teknologi AI untuk Mendukung Anak Autism",

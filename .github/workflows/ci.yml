@@ -37,5 +37,14 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Unit tests
+        run: pnpm test:unit
+
       - name: Build Next.js static export
         run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: E2E smoke tests
+        run: pnpm test:e2e

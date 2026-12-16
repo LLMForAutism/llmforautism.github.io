@@ -171,6 +171,21 @@ export const en: Dictionary = {
 			"Our initiatives are open to discussion and collaboration with researchers, therapists, and fellow developers.",
 		ctaButton: "Contact Us",
 	},
+	notFound: {
+		badge: "404",
+		title: "Page Not Found",
+		description:
+			"Sorry, the page you are looking for does not exist or may have been moved.",
+		backHome: "Back to Home",
+	},
+	errorPage: {
+		badge: "Something Went Wrong",
+		title: "An Unexpected Error Occurred",
+		description:
+			"Sorry, something went wrong while loading this page. Please try again or return home.",
+		tryAgain: "Try Again",
+		backHome: "Back to Home",
+	},
 	seo: {
 		homeTitle: "Home",
 		siteTitle: "LLMForAutism - AI Technology Supporting Children with Autism",

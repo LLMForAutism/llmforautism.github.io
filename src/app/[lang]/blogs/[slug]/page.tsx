@@ -21,6 +21,8 @@ import {
 	renderJsonLd,
 } from "@/lib/structured-data";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
 	return locales.flatMap((lang) =>
 		getAllBlogSlugs(lang).map((slug) => ({ lang, slug }))
