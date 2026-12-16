@@ -6,7 +6,15 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import { getMDXComponents } from "@root/mdx-components";
 import { extractHeadingsFromMdx } from "@/lib/toc";
 import TableOfContents from "@/components/table-of-contents";
-import { SEO_CONFIG, getCanonicalUrl, getImageUrl } from "@/lib/seo-config";
+import { getLocaleHref, isValidLocale, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import {
+	SEO_CONFIG,
+	getImageUrl,
+	getLanguageAlternates,
+	getLocalizedCanonicalUrl,
+	getOgLocale,
+} from "@/lib/seo-config";
 import {
 	generateBlogPostingSchema,
 	generateBreadcrumbSchema,
@@ -14,27 +22,29 @@ import {
 } from "@/lib/structured-data";
 
 export async function generateStaticParams() {
-	const slugs = getAllBlogSlugs();
-	return slugs.map((slug) => ({
-		slug,
-	}));
+	return locales.flatMap((lang) =>
+		getAllBlogSlugs(lang).map((slug) => ({ lang, slug }))
+	);
 }
 
 export async function generateMetadata({
 	params,
 }: {
-	params: Promise<{ slug: string }>;
+	params: Promise<{ lang: string; slug: string }>;
 }): Promise<Metadata> {
-	const { slug } = await params;
-	const post = getBlogBySlug(slug);
+	const { lang, slug } = await params;
+	if (!isValidLocale(lang)) return {};
+
+	const dict = getDictionary(lang);
+	const post = getBlogBySlug(slug, lang);
 
 	if (!post) {
 		return {
-			title: "Post Not Found",
+			title: dict.blogsPage.notFoundTitle,
 		};
 	}
 
-	const canonicalUrl = getCanonicalUrl(`/blogs/${slug}`);
+	const canonicalUrl = getLocalizedCanonicalUrl(lang, `/blogs/${slug}`);
 	const imageUrl = post.image
 		? getImageUrl(post.image)
 		: SEO_CONFIG.IMAGES.ogDefault;
@@ -50,12 +60,14 @@ export async function generateMetadata({
 		authors: [{ name: post.author }],
 		alternates: {
 			canonical: canonicalUrl,
+			languages: getLanguageAlternates(`/blogs/${slug}`),
 		},
 		openGraph: {
 			type: "article",
 			title: post.title,
 			description: post.excerpt,
 			url: canonicalUrl,
+			locale: getOgLocale(lang),
 			siteName: SEO_CONFIG.SITE_NAME,
 			publishedTime: post.date,
 			modifiedTime: post.lastModified || post.date,
@@ -84,11 +96,15 @@ export async function generateMetadata({
 export default async function BlogPost({
 	params,
 }: {
-	params: Promise<{ slug: string }>;
+	params: Promise<{ lang: string; slug: string }>;
 }) {
-	const { slug } = await params;
+	const { lang, slug } = await params;
+	if (!isValidLocale(lang)) {
+		notFound();
+	}
 
-	const post = getBlogBySlug(slug);
+	const dict = getDictionary(lang);
+	const post = getBlogBySlug(slug, lang);
 
 	if (!post) {
 		notFound();
@@ -102,12 +118,20 @@ export default async function BlogPost({
 		components: getMDXComponents(),
 	});
 
-	// Generate structured data
-	const blogPostingSchema = generateBlogPostingSchema(post, slug);
+	const blogPostingSchema = generateBlogPostingSchema(post, slug, lang);
 	const breadcrumbSchema = generateBreadcrumbSchema([
-		{ name: "Beranda", url: getCanonicalUrl("/") },
-		{ name: "Blog", url: getCanonicalUrl("/blogs") },
-		{ name: post.title, url: getCanonicalUrl(`/blogs/${slug}`) },
+		{
+			name: dict.seo.breadcrumbHome,
+			url: getLocalizedCanonicalUrl(lang, "/"),
+		},
+		{
+			name: dict.seo.breadcrumbBlog,
+			url: getLocalizedCanonicalUrl(lang, "/blogs"),
+		},
+		{
+			name: post.title,
+			url: getLocalizedCanonicalUrl(lang, `/blogs/${slug}`),
+		},
 	]);
 
 	return (
@@ -135,8 +159,16 @@ export default async function BlogPost({
 			>
 				{headings.length > 0 && (
 					<>
-						<TableOfContents headings={headings} variant="mobile" />
-						<TableOfContents headings={headings} variant="desktop" />
+						<TableOfContents
+							headings={headings}
+							variant="mobile"
+							title={dict.blogsPage.tocTitle}
+						/>
+						<TableOfContents
+							headings={headings}
+							variant="desktop"
+							title={dict.blogsPage.tocTitle}
+						/>
 					</>
 				)}
 
@@ -163,29 +195,28 @@ export default async function BlogPost({
 								className="text-2xl font-bold text-foreground mb-3"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Tertarik untuk Terlibat?
+								{dict.blogsPage.ctaTitle}
 							</h3>
 							<p
 								className="text-muted-foreground mb-6 max-w-2xl mx-auto"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Bergabunglah dengan komunitas kami dan bantu kami membuat
-								perbedaan dalam kehidupan anak-anak dengan autism.
+								{dict.blogsPage.ctaSubtitle}
 							</p>
 							<div className="flex flex-col sm:flex-row gap-4 justify-center">
 								<Link
-									href="/#get-involved"
+									href={`${getLocaleHref(lang, "/")}#get-involved`}
 									className="inline-block bg-jade-green hover:bg-primary-dark text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Hubungi Kami
+									{dict.blogsPage.ctaContact}
 								</Link>
 								<Link
-									href="/blogs"
+									href={getLocaleHref(lang, "/blogs")}
 									className="inline-block border-2 border-jade-green text-jade-green hover:bg-jade-green hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Baca Artikel Lain
+									{dict.blogsPage.ctaMoreArticles}
 								</Link>
 							</div>
 						</div>

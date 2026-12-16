@@ -1,7 +1,10 @@
 import Image from "next/image";
 import visitToMac from "@/assets/img/kunjungan-ke-mac.jpg";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function AboutUs() {
+export default function AboutUs({ lang = defaultLocale }: { lang?: Locale }) {
+	const dict = getDictionary(lang);
 	return (
 		<>
 			{/* Hero Section */}
@@ -12,15 +15,18 @@ export default function AboutUs() {
 							className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							<span className="text-foreground">Tentang </span>
-							<span className="text-jade-green">Kami</span>
+							<span className="text-foreground">
+								{dict.aboutPage.heroTitlePrefix}{" "}
+							</span>
+							<span className="text-jade-green">
+								{dict.aboutPage.heroTitleHighlight}
+							</span>
 						</h1>
 						<p
 							className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Mengembangkan solusi terapi berbasis AI untuk membantu anak-anak
-							dengan spektrum autisme di Indonesia.
+							{dict.aboutPage.heroSubtitle}
 						</p>
 					</div>
 				</div>
@@ -35,7 +41,7 @@ export default function AboutUs() {
 							<div className="relative rounded-2xl overflow-hidden shadow-2xl">
 								<Image
 									src={visitToMac}
-									alt="Potret kunjungan ke MAC (Malang Autism Center)"
+									alt={dict.aboutPage.imageAlt}
 									className="w-full h-auto object-cover"
 								/>
 							</div>
@@ -49,13 +55,7 @@ export default function AboutUs() {
 									className="text-base md:text-lg text-muted-foreground leading-relaxed"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									LLMForAutism adalah organisasi nirlaba yang berfokus pada
-									pengembangan solusi terapi berbasis teknologi Artificial
-									Intelligence (AI), khususnya Large Language Model (LLM), untuk
-									membantu anak-anak dengan spektrum autisme. Kami percaya bahwa
-									teknologi dapat menjadi jembatan untuk menciptakan terapi yang
-									lebih mudah diakses, terjangkau, dan efektif bagi anak-anak
-									dan keluarga mereka di seluruh Indonesia.
+									{dict.aboutPage.aboutParagraph}
 								</p>
 							</div>
 
@@ -70,15 +70,13 @@ export default function AboutUs() {
 									className="font-bold text-2xl md:text-3xl mb-4 text-jade-green"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Visi
+									{dict.aboutPage.visionTitle}
 								</h2>
 								<p
 									className="text-base md:text-lg text-muted-foreground leading-relaxed"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Mewujudkan sistem terapi berbasis AI yang inklusif, mudah
-									diakses, dan terjangkau untuk mendukung perkembangan anak-anak
-									dengan autisme di Indonesia.
+									{dict.aboutPage.visionText}
 								</p>
 							</div>
 
@@ -88,60 +86,21 @@ export default function AboutUs() {
 									className="font-bold text-2xl md:text-3xl mb-4 text-jade-green"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Misi
+									{dict.aboutPage.missionTitle}
 								</h2>
 								<ul className="space-y-3 text-base md:text-lg text-muted-foreground">
-									<li
-										className="flex items-start gap-3"
-										style={{ fontFamily: "Poppins, sans-serif" }}
-									>
-										<span className="text-jade-green font-bold mt-1 flex-shrink-0">
-											•
-										</span>
-										<span className="leading-relaxed">
-											Mengembangkan model AI yang mampu membantu proses terapi,
-											komunikasi, dan pembelajaran bagi anak-anak autisme.
-										</span>
-									</li>
-									<li
-										className="flex items-start gap-3"
-										style={{ fontFamily: "Poppins, sans-serif" }}
-									>
-										<span className="text-jade-green font-bold mt-1 flex-shrink-0">
-											•
-										</span>
-										<span className="leading-relaxed">
-											Berkolaborasi dengan yayasan dan tenaga profesional untuk
-											memastikan setiap inovasi selaras dengan kebutuhan nyata
-											di lapangan.
-										</span>
-									</li>
-									<li
-										className="flex items-start gap-3"
-										style={{ fontFamily: "Poppins, sans-serif" }}
-									>
-										<span className="text-jade-green font-bold mt-1 flex-shrink-0">
-											•
-										</span>
-										<span className="leading-relaxed">
-											Memberikan edukasi kepada masyarakat tentang pemanfaatan
-											teknologi untuk mendukung inklusivitas dan pemahaman
-											terhadap autisme.
-										</span>
-									</li>
-									<li
-										className="flex items-start gap-3"
-										style={{ fontFamily: "Poppins, sans-serif" }}
-									>
-										<span className="text-jade-green font-bold mt-1 flex-shrink-0">
-											•
-										</span>
-										<span className="leading-relaxed">
-											Mendorong keterlibatan relawan dan peneliti untuk
-											bersama-sama menciptakan solusi terbuka (open-source) yang
-											bermanfaat luas.
-										</span>
-									</li>
+									{dict.aboutPage.missions.map((mission) => (
+										<li
+											key={mission}
+											className="flex items-start gap-3"
+											style={{ fontFamily: "Poppins, sans-serif" }}
+										>
+											<span className="text-jade-green font-bold mt-1 flex-shrink-0">
+												•
+											</span>
+											<span className="leading-relaxed">{mission}</span>
+										</li>
+									))}
 								</ul>
 							</div>
 						</div>

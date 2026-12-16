@@ -4,8 +4,11 @@ import githubIcon from "@iconify-icons/simple-icons/github";
 import linkedinIcon from "@iconify-icons/simple-icons/linkedin";
 import Link from "next/link";
 import { webDesignerCredit } from "@/repositories/credits";
+import { defaultLocale, getLocaleHref, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function Footer() {
+export default function Footer({ lang = defaultLocale }: { lang?: Locale }) {
+	const dict = getDictionary(lang);
 	return (
 		<footer className="bg-jade-green text-white rounded-t-[3rem] mt-20">
 			<div className="container mx-auto px-6 md:px-8 py-12 md:py-16">
@@ -22,9 +25,7 @@ export default function Footer() {
 							className="text-white/90 text-sm md:text-base leading-relaxed"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Sebuah organisasi sukarelawan yang berdedikasi untuk memanfaatkan
-							teknologi dan kecerdasan buatan (AI) dalam menciptakan solusi
-							inovatif dan mudah diakses bagi komunitas autisme.
+							{dict.footer.description}
 						</p>
 					</div>
 
@@ -39,43 +40,43 @@ export default function Footer() {
 							className="text-xl md:text-2xl font-bold mb-6"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Menu
+							{dict.footer.menuTitle}
 						</h4>
 						<ul className="space-y-3 text-white/90">
 							<li>
 								<Link
-									href="/"
+									href={getLocaleHref(lang, "/")}
 									className="hover:text-white transition-colors text-sm md:text-base"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Home
+									{dict.footer.menuHome}
 								</Link>
 							</li>
 							<li>
 								<Link
-									href="#"
+									href={`${getLocaleHref(lang, "/")}#project-ceriaku`}
 									className="hover:text-white transition-colors text-sm md:text-base"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Portofolio
+									{dict.footer.menuPortfolio}
 								</Link>
 							</li>
 							<li>
 								<Link
-									href="#"
+									href={getLocaleHref(lang, "/blogs")}
 									className="hover:text-white transition-colors text-sm md:text-base"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									blog
+									{dict.footer.menuBlog}
 								</Link>
 							</li>
 							<li>
 								<Link
-									href="/about"
+									href={getLocaleHref(lang, "/about")}
 									className="hover:text-white transition-colors text-sm md:text-base"
 									style={{ fontFamily: "Poppins, sans-serif" }}
 								>
-									Tentang Kami
+									{dict.footer.menuAbout}
 								</Link>
 							</li>
 						</ul>
@@ -92,7 +93,7 @@ export default function Footer() {
 							className="text-xl md:text-2xl font-bold mb-6"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Kontak
+							{dict.footer.contactTitle}
 						</h4>
 
 						{/* Email Box */}
@@ -114,7 +115,7 @@ export default function Footer() {
 							className="text-lg md:text-xl font-bold mb-4"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Media Sosial
+							{dict.footer.socialTitle}
 						</h5>
 						<div className="flex gap-4">
 							<Link
@@ -173,7 +174,7 @@ export default function Footer() {
 							className="hover:text-white transition-colors"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Syarat penggunaan
+							{dict.footer.terms}
 						</Link>
 						<span className="text-white/30">|</span>
 						<Link
@@ -181,7 +182,7 @@ export default function Footer() {
 							className="hover:text-white transition-colors"
 							style={{ fontFamily: "Poppins, sans-serif" }}
 						>
-							Kebijakan privasi
+							{dict.footer.privacy}
 						</Link>
 					</div>
 				</div>

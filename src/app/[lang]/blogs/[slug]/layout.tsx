@@ -1,11 +1,22 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getLocaleHref, isValidLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function BlogPostLayout({
+export default async function BlogPostLayout({
 	children,
+	params,
 }: {
 	children: React.ReactNode;
+	params: Promise<{ lang: string }>;
 }) {
+	const { lang } = await params;
+	if (!isValidLocale(lang)) {
+		notFound();
+	}
+	const dict = getDictionary(lang);
+
 	return (
 		<>
 			{/* Hero Section with Gradient Background */}
@@ -14,7 +25,7 @@ export default function BlogPostLayout({
 					<div className="max-w-6xl mx-auto">
 						{/* Back to Blog Link */}
 						<Link
-							href="/blogs"
+							href={getLocaleHref(lang, "/blogs")}
 							className="inline-flex items-center gap-2 text-jade-green hover:text-primary-dark transition-colors duration-200 mb-6 group"
 						>
 							<ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
@@ -22,7 +33,7 @@ export default function BlogPostLayout({
 								className="font-medium"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Kembali ke Blog
+								{dict.blogsPage.backToBlog}
 							</span>
 						</Link>
 					</div>
@@ -41,8 +52,7 @@ export default function BlogPostLayout({
 								className="text-sm text-muted-foreground"
 								style={{ fontFamily: "Poppins, sans-serif" }}
 							>
-								Bagikan artikel ini untuk membantu lebih banyak orang memahami
-								autism
+								{dict.blogsPage.sharePrompt}
 							</p>
 						</div>
 					</div>

@@ -1,49 +1,47 @@
 import { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blogs";
-import { SEO_CONFIG } from "@/lib/seo-config";
+import { locales } from "@/i18n/config";
+import {
+	getLanguageAlternates,
+	getLocalizedCanonicalUrl,
+} from "@/lib/seo-config";
 
 export const dynamic = "force-static";
 
+const staticRoutes = [
+	{ path: "/", changeFrequency: "weekly" as const, priority: 1.0 },
+	{ path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
+	{ path: "/blogs", changeFrequency: "daily" as const, priority: 0.9 },
+	{ path: "/gallery", changeFrequency: "weekly" as const, priority: 0.7 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-	const blogPosts = getAllBlogPosts();
+	const staticEntries: MetadataRoute.Sitemap = locales.flatMap((lang) =>
+		staticRoutes.map((route) => ({
+			url: getLocalizedCanonicalUrl(lang, route.path),
+			lastModified: new Date(),
+			changeFrequency: route.changeFrequency,
+			priority: route.priority,
+			alternates: {
+				languages: getLanguageAlternates(route.path),
+			},
+		}))
+	);
 
-	// Static pages
-	const staticPages: MetadataRoute.Sitemap = [
-		{
-			url: SEO_CONFIG.SITE_URL,
-			lastModified: new Date(),
-			changeFrequency: "weekly",
-			priority: 1.0,
-		},
-		{
-			url: `${SEO_CONFIG.SITE_URL}/about`,
-			lastModified: new Date(),
-			changeFrequency: "monthly",
-			priority: 0.8,
-		},
-		{
-			url: `${SEO_CONFIG.SITE_URL}/blogs`,
-			lastModified: new Date(),
-			changeFrequency: "daily",
-			priority: 0.9,
-		},
-		{
-			url: `${SEO_CONFIG.SITE_URL}/gallery`,
-			lastModified: new Date(),
-			changeFrequency: "weekly",
+	const blogEntries: MetadataRoute.Sitemap = locales.flatMap((lang) => {
+		const posts = getAllBlogPosts(lang);
+		return posts.map((post) => ({
+			url: getLocalizedCanonicalUrl(lang, `/blogs/${post.slug}`),
+			lastModified: post.lastModified
+				? new Date(post.lastModified)
+				: new Date(post.date),
+			changeFrequency: "monthly" as const,
 			priority: 0.7,
-		},
-	];
+			alternates: {
+				languages: getLanguageAlternates(`/blogs/${post.slug}`),
+			},
+		}));
+	});
 
-	// Dynamic blog post pages
-	const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-		url: `${SEO_CONFIG.SITE_URL}/blogs/${post.slug}`,
-		lastModified: post.lastModified
-			? new Date(post.lastModified)
-			: new Date(post.date),
-		changeFrequency: "monthly" as const,
-		priority: 0.7,
-	}));
-
-	return [...staticPages, ...blogPages];
+	return [...staticEntries, ...blogEntries];
 }

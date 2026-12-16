@@ -7,6 +7,7 @@ import type { TocHeading } from "@/lib/toc";
 interface TableOfContentsProps {
 	headings: TocHeading[];
 	variant: "mobile" | "desktop";
+	title?: string;
 }
 
 /**
@@ -16,6 +17,7 @@ interface TableOfContentsProps {
 export default function TableOfContents({
 	headings,
 	variant,
+	title = "Daftar Isi",
 }: TableOfContentsProps) {
 	const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
 	const [isOpen, setIsOpen] = useState(false);
@@ -95,7 +97,7 @@ export default function TableOfContents({
 	if (variant === "mobile") {
 		return (
 			<nav
-				aria-label="Daftar Isi"
+				aria-label={title}
 				className="lg:hidden sticky top-20 z-30 mb-4 rounded-xl border border-mint-green bg-white/95 backdrop-blur-sm shadow-md overflow-hidden"
 			>
 				<button
@@ -107,7 +109,7 @@ export default function TableOfContents({
 				>
 					<span className="flex items-center gap-2 text-sm">
 						<List className="w-4 h-4 text-jade-green" aria-hidden="true" />
-						Daftar Isi
+						{title}
 					</span>
 					<ChevronDown
 						className={`w-4 h-4 text-jade-green transition-transform duration-200 ${
@@ -128,7 +130,7 @@ export default function TableOfContents({
 	return (
 		<aside className="hidden lg:block sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto">
 			<nav
-				aria-label="Daftar Isi"
+				aria-label={title}
 				className="bg-white rounded-2xl shadow-xl p-5 border border-border/60"
 			>
 				<div
@@ -136,7 +138,7 @@ export default function TableOfContents({
 					style={{ fontFamily: "Poppins, sans-serif" }}
 				>
 					<List className="w-4 h-4 text-jade-green" aria-hidden="true" />
-					<span className="text-base">Daftar Isi</span>
+					<span className="text-base">{title}</span>
 				</div>
 				{listContent}
 			</nav>

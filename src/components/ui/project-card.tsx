@@ -26,13 +26,16 @@ const statusConfig = {
 
 export default function ProjectCard({
 	project,
+	statusLabels,
 	className = "",
 }: {
 	project: Project;
+	statusLabels?: { done: string; ongoing: string; planned: string };
 	className?: string;
 }) {
 	const isImageLeft = project.imagePosition === "left";
 	const currentStatus = statusConfig[project.status];
+	const statusLabel = statusLabels?.[project.status] ?? currentStatus.label;
 
 	return (
 		<div
@@ -59,7 +62,7 @@ export default function ProjectCard({
 						>
 							{currentStatus.icon}
 							<span className="font-semibold text-xs md:text-sm">
-								{currentStatus.label}
+								{statusLabel}
 							</span>
 						</div>
 					</div>

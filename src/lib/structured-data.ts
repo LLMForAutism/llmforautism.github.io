@@ -1,5 +1,11 @@
-import { SEO_CONFIG, getCanonicalUrl, getImageUrl } from "./seo-config";
+import {
+	SEO_CONFIG,
+	getImageUrl,
+	getLocalizedCanonicalUrl,
+} from "./seo-config";
 import { BlogPost } from "./blogs";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 /**
  * Structured Data (JSON-LD) Generators
@@ -19,14 +25,17 @@ export interface OrganizationSchema {
 	sameAs: string[];
 }
 
-export function generateOrganizationSchema(): OrganizationSchema {
+export function generateOrganizationSchema(
+	locale: Locale = "id"
+): OrganizationSchema {
+	const dict = getDictionary(locale);
 	return {
 		"@context": "https://schema.org",
 		"@type": "Organization",
 		name: SEO_CONFIG.ORGANIZATION.name,
 		legalName: SEO_CONFIG.ORGANIZATION.legalName,
-		description: SEO_CONFIG.ORGANIZATION.description,
-		url: SEO_CONFIG.SITE_URL,
+		description: dict.seo.orgDescription,
+		url: getLocalizedCanonicalUrl(locale, "/"),
 		logo: getImageUrl(SEO_CONFIG.IMAGES.logo),
 		foundingDate: SEO_CONFIG.ORGANIZATION.foundingDate,
 		email: SEO_CONFIG.ORGANIZATION.email,
@@ -45,6 +54,7 @@ export interface WebSiteSchema {
 	name: string;
 	description: string;
 	url: string;
+	inLanguage: string;
 	potentialAction?: {
 		"@type": string;
 		target: {
@@ -56,14 +66,17 @@ export interface WebSiteSchema {
 }
 
 export function generateWebSiteSchema(
+	locale: Locale = "id",
 	includeSearchAction: boolean = true
 ): WebSiteSchema {
+	const dict = getDictionary(locale);
 	const schema: WebSiteSchema = {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: SEO_CONFIG.SITE_NAME,
-		description: SEO_CONFIG.SITE_DESCRIPTION,
-		url: SEO_CONFIG.SITE_URL,
+		description: dict.seo.siteDescription,
+		url: getLocalizedCanonicalUrl(locale, "/"),
+		inLanguage: locale === "id" ? "id-ID" : "en-US",
 	};
 
 	if (includeSearchAction) {
@@ -106,13 +119,15 @@ export interface BlogPostingSchema {
 	};
 	articleSection?: string;
 	keywords?: string[];
+	inLanguage: string;
 }
 
 export function generateBlogPostingSchema(
 	post: BlogPost,
-	slug: string
+	slug: string,
+	locale: Locale = "id"
 ): BlogPostingSchema {
-	const url = getCanonicalUrl(`/blogs/${slug}`);
+	const url = getLocalizedCanonicalUrl(locale, `/blogs/${slug}`);
 
 	return {
 		"@context": "https://schema.org",
@@ -122,6 +137,7 @@ export function generateBlogPostingSchema(
 		image: post.image ? getImageUrl(post.image) : undefined,
 		datePublished: post.date,
 		dateModified: post.lastModified || post.date,
+		inLanguage: locale === "id" ? "id-ID" : "en-US",
 		author: {
 			"@type": "Person",
 			name: post.author,

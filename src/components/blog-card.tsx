@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Calendar, Clock, User } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { defaultLocale, getLocaleHref, type Locale } from "@/i18n/config";
 
 export default function BlogCard({
 	slug,
@@ -14,6 +15,7 @@ export default function BlogCard({
 	readTime,
 	category,
 	image,
+	lang = defaultLocale,
 }: {
 	slug: string;
 	title: string;
@@ -23,11 +25,12 @@ export default function BlogCard({
 	readTime: string;
 	category: string;
 	image?: string;
+	lang?: Locale;
 }) {
 	const [imageError, setImageError] = useState(false);
 
 	return (
-		<Link href={`/blogs/${slug}`}>
+		<Link href={getLocaleHref(lang, `/blogs/${slug}`)}>
 			<div className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden h-full flex flex-col cursor-pointer border border-border hover:border-jade-green">
 				{/* Image Placeholder */}
 				<div className="relative h-48 bg-gradient-to-br from-mint-green to-jade-green overflow-hidden">
